@@ -12,6 +12,7 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecurrenceRuleController;
 use App\Http\Controllers\ReportsController;
+use App\Http\Controllers\ScheduledTaskController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\TransferController;
@@ -21,6 +22,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/guest', [GuestLandingController::class, 'index'])->name('guest.entry');
+
+// Token-protected scheduler replacement for hosts without cron (see SCHEDULER_TOKEN).
+Route::get('/internal/scheduler/{token}', [ScheduledTaskController::class, 'run'])
+    ->middleware('throttle:6,1')
+    ->name('internal.scheduler');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

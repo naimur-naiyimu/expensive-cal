@@ -132,3 +132,11 @@ All phase transitions, architectural decisions, scope changes, and Human Approva
 - **Reviewer**: Naimur Rahman (Human Founder)
 - **Verification Reference**: `aidlc-docs/operations/security-audit.md`, `aidlc-docs/operations/backup-recovery-runbook.md`, `aidlc-docs/operations/pilot-release-checklist.md` (`69/69` Pest tests passed on MariaDB `pfm_test`, `351` assertions, `22` tables restored in `mysqldump` drill, `npm run build` passed).
 - **Notes**: All 3 AI-DLC phases (`Inception`, `Construction UoW-1..7`, `Operations`) signed off. Platform cleared for staging deployment and 15–30 user invite-only pilot.
+
+### [2026-12-08] Operations: InfinityFree Production Package Prepared
+- **Gate ID**: `N/A (post-Gate-3 deployment packaging)`
+- **Decision**: `PACKAGED - awaiting hosting credentials for live upload`
+- **Reviewer**: AI (deployment), human upload pending
+- **Scope**: Removed the `bcmath` dependency by rewriting `App\Support\Money` to exact integer-paisa arithmetic (`Money::percentOf` added; `ReportingService` and `BudgetEvaluationService` updated; 69/69 Pest tests still pass). Added token-protected `GET /internal/scheduler/{token}` (`ScheduledTaskController`, `SCHEDULER_TOKEN`) as a cron replacement for hosts without cron. Built `deploy/app` with `composer install --no-dev` and compiled Vite assets. Added `deploy/.htaccess` (HTTPS, internal-path blocking, `/storage` mapping, front controller), `deploy/setup.php` (migrate + config/route/view caches), `deploy/unzip.php`, `deploy/schema.sql`, and `deploy/amarhisab-app.zip` (9.34 MB, 7,649 files, POSIX entry names).
+- **Config**: `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`, `MAIL_MAILER=log` because InfinityFree free hosting has no cron, queue workers, Redis/Memcached, or outgoing mail.
+- **Blocked**: Live deployment requires the user's InfinityFree account/FTP/MySQL credentials (not provided). `deploy/DEPLOY_INFINITYFREE.md` documents the full manual procedure.

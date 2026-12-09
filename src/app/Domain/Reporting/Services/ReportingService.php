@@ -111,7 +111,7 @@ class ReportingService
         foreach ($rows as $row) {
             $total = Money::normalize((string) $row->total);
             $sharePct = Money::compare($grandTotal, '0') > 0
-                ? (float) bcmul(bcdiv($total, $grandTotal, 4), '100', 1)
+                ? Money::percentOf($total, $grandTotal, 1)
                 : 0.0;
 
             $items[] = [
@@ -192,7 +192,7 @@ class ReportingService
 
         $diff = Money::sub($current, $previous);
 
-        return (float) bcmul(bcdiv($diff, $previous, 4), '100', 1);
+        return Money::percentOf($diff, $previous, 1);
     }
 
     private function mapWeekStart(string $day): int

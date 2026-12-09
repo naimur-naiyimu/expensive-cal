@@ -1,0 +1,33 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS (required because SESSION_SECURE_COOKIE=true).
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Block direct web access to application internals.
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|tests|vendor)(/|$) - [F,L]
+    RewriteRule ^storage/(app/private|framework|logs)(/|$) - [F,L]
+    RewriteRule ^(\.env.*|\.git.*|composer\.(json|lock)|artisan|schema\.sql|.*\.zip)$ - [F,L]
+
+    # Serve public storage without symlinks (php artisan storage:link is unsupported).
+    RewriteCond %{REQUEST_URI} !^/storage/app/
+    RewriteRule ^storage/(.*)$ /storage/app/public/$1 [L]
+
+    # Send every other request through Laravel's public/ front controller.
+    # Real files (setup.php, unzip.php, ...) are served as-is.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_URI} !^/storage/
+    RewriteRule ^(.*)$ /public/$1 [L]
+</IfModule>
+
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+DirectoryIndex index.php
+
+<FilesMatch "^\.(env|git|htaccess|user\.ini)">
+    Require all denied
+</FilesMatch>

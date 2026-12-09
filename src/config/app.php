@@ -123,4 +123,16 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Scheduler Webhook Token
+    |--------------------------------------------------------------------------
+    |
+    | Shared hosts without cron support can trigger the scheduled commands by
+    | requesting /internal/scheduler/{token}. Leave empty to disable the route.
+    |
+    */
+
+    'scheduler_token' => env('SCHEDULER_TOKEN'),
+
 ];

@@ -10,6 +10,7 @@
 | **Active Gate**         | Gate 3: Pilot Release Sign-Off (APPROVED 2026-11-29)               |
 | **Active Unit of Work** | All 7 Construction Units Complete (`UoW-1`–`UoW-7`)                 |
 | **Active Bolt**         | Pilot Launch (`15–30` invited users)                               |
+| **Deployment**          | InfinityFree package ready in `deploy/` (upload pending credentials) |
 
 ---
 
@@ -34,3 +35,12 @@
   - [x] MySQL Backup & Restore Drill (`backup-recovery-runbook.md`)
   - [x] Staging Deployment & Monitoring Setup (`pilot-release-checklist.md`)
   - [x] **Gate 3 Pilot Launch Sign-Off** (APPROVED 2026-11-29 — 15–30 invited users)
+
+## Deployment Status
+
+- [x] Production build staged in `deploy/app` (`composer install --no-dev`, compiled Vite assets)
+- [x] `bcmath` removed; exact integer-paisa `Money` helper (69/69 Pest tests pass)
+- [x] Cron replacement: `GET /internal/scheduler/{token}`
+- [x] `deploy/amarhisab-app.zip` (9.34 MB), `deploy/setup.php`, `deploy/unzip.php`, `deploy/schema.sql`
+- [x] Step-by-step guide: `deploy/DEPLOY_INFINITYFREE.md`
+- [ ] Live upload / `.env` configuration / smoke test on InfinityFree (blocked: account + FTP + MySQL credentials not provided)

@@ -49,7 +49,7 @@ class BudgetEvaluationService
         $remaining = Money::sub($effectiveLimit, $spent);
 
         $pct = Money::compare($effectiveLimit, '0') > 0
-            ? (float) bcmul(bcdiv($spent, $effectiveLimit, 4), '100', 2)
+            ? Money::percentOf($spent, $effectiveLimit, 2)
             : 0.0;
 
         $warningPct = $rule?->warning_threshold_pct ?? 80;
